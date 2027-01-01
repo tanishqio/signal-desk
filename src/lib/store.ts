@@ -78,8 +78,17 @@ async function db(): Promise<Db> {
   return ready;
 }
 
+let seeding: Promise<void> | null = null;
+
 async function seedIfEmpty(ready: Db) {
-  const existing = await ready.query<{ n: string }>("select count(*)::text as n from workspaces");
+  if (!seeding) seeding = seedOnce(ready).finally(() => {
+    seeding = null;
+  });
+  await seeding;
+}
+
+async function seedOnce(ready: Db) {
+  const existing = await ready.query<{ n: string | number }>("select count(*) as n from workspaces");
   if (Number(existing[0]?.n ?? 0) > 0) return;
 
   const volopayId = "ws_volopay";
@@ -87,10 +96,14 @@ async function seedIfEmpty(ready: Db) {
   await ready.query(
     `insert into workspaces (id, slug, name, kind, offer, sheet) values
       ($1, 'volopay', 'Volopay demo', 'demo', $2::jsonb, $3::jsonb),
-      ($4, 'kiteledger', 'KiteLedger sample', 'sample', $5::jsonb, $6::jsonb)`,
+      ($4, 'kiteledger', 'KiteLedger sample', 'sample', $5::jsonb, $6::jsonb)
+     on conflict (id) do nothing`,
     [volopayId, JSON.stringify(volopayOffer), JSON.stringify(volopaySheet), kiteId, JSON.stringify(kiteledgerOffer), JSON.stringify(kiteledgerSheet)],
   );
-  await ready.query("update desk_state set current_workspace_id = $1 where id = 1", [volopayId]);
+  await ready.query("update desk_state set current_workspace_id = coalesce(current_workspace_id, $1) where id = 1", [volopayId]);
+
+  const seeded = await ready.query<{ n: string | number }>("select count(*) as n from targets where workspace_id = $1", [volopayId]);
+  if (Number(seeded[0]?.n ?? 0) > 0) return;
 
   await insertSeedTarget(ready, volopayId, {
     company: "Saffron Kitchens",
@@ -145,7 +158,7 @@ async function insertSeedTarget(
       scored.score,
       input.city,
     ],
-  );
+  ).catch(() => undefined);
 }
 
 export async function listWorkspaces(): Promise<Workspace[]> {
