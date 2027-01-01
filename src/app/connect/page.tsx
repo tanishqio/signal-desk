@@ -16,24 +16,26 @@ export default async function ConnectPage() {
 
   return (
     <main className="page">
-      <h1>Connect Claude</h1>
+      <h1 className="page-title">Connect Claude</h1>
       <p className="lede">
         Claude custom connectors need a public HTTPS URL on port 443. This desk is reachable on the public link below.
         A person still opens the desk afterwards to edit the message.
       </p>
 
-      <section className="panel" style={{ marginTop: 24 }}>
-        <h2>MCP URL</h2>
-        <p>
-          <code>{mcp}</code>
+      <section className="tile tile-lime" style={{ marginTop: 24 }}>
+        <p className="kicker" style={{ color: "var(--ink)" }}>
+          MCP URL
         </p>
-        <p className="muted">Paste this URL into Claude as a custom connector.</p>
-        {local && publicSite ? <p className="muted">You are viewing the desk on localhost. Claude needs the public HTTPS URL above.</p> : null}
+        <h2 className="connect-url">
+          <code style={{ background: "transparent", color: "inherit", padding: 0 }}>{mcp}</code>
+        </h2>
+        <p>Paste this URL into Claude as a custom connector.</p>
+        {local && publicSite ? <p>You are viewing the desk on localhost. Claude needs the public HTTPS URL above.</p> : null}
       </section>
 
       <section className="panel" style={{ marginTop: 16 }}>
         <h2>Access key</h2>
-        <p>
+        <p className="muted">
           Send the key as <code>Authorization: Bearer &lt;key&gt;</code> or as the <code>x-api-key</code> header.
         </p>
         {usingDemoKey ? (

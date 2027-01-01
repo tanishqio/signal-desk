@@ -1,17 +1,42 @@
 import { saveOfferAction } from "@/app/actions";
+import { VerdictMark } from "@/components/charts";
 import { currentWorkspace } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 export default async function OfferPage() {
   const workspace = await currentWorkspace();
+  const yes = workspace.sheet.capabilities.filter((item) => item.level === "yes").length;
+  const partly = workspace.sheet.capabilities.filter((item) => item.level === "partly").length;
+
   return (
     <main className="page">
       <p className="kicker">{workspace.name}</p>
-      <h1>Offer and capability sheet</h1>
+      <h1 className="page-title">Offer and capability sheet</h1>
       <p className="lede">{workspace.offer.sells}</p>
 
-      <section className="panel" style={{ marginTop: 24 }}>
+      <section className="summary">
+        <div className="tile tile-blue">
+          <div className="big">
+            <strong>{workspace.sheet.capabilities.length}</strong>
+            <span>capabilities on the sheet</span>
+          </div>
+        </div>
+        <div className="tile tile-coral">
+          <div className="big">
+            <strong>{yes}</strong>
+            <span>full Yes capabilities</span>
+          </div>
+        </div>
+        <div className="tile tile-cream">
+          <div className="big">
+            <strong>{partly}</strong>
+            <span>Partly, a person still checks</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="panel">
         <h2>Offer</h2>
         <form action={saveOfferAction} className="form-grid">
           <label className="field">
@@ -48,7 +73,7 @@ export default async function OfferPage() {
         <h2>Capabilities</h2>
         {workspace.sheet.capabilities.map((capability) => (
           <div className="duty" key={capability.id}>
-            <span className={`pill ${capability.level}`}>{capability.level}</span>
+            <VerdictMark verdict={capability.level} />
             <div>
               <strong>{capability.name}</strong>
               <div>{capability.says}</div>

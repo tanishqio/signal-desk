@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { saveMessage, saveNotes, saveStatus } from "@/app/actions";
+import { DutyBlocks, Ring, ScoreBar, VerdictMark, countsOf } from "@/components/charts";
 import { HighlightedPost } from "@/components/quote";
 import { getTarget } from "@/lib/store";
 import { STATUSES } from "@/lib/types";
@@ -24,15 +25,16 @@ export default async function TargetPage({
   const { saved } = await searchParams;
   const target = await getTarget(id);
   if (!target) notFound();
+  const counts = countsOf(target.dutyMatches);
 
   return (
     <main className="page">
       <p className="kicker">
         <Link href="/desk">Desk</Link> · {target.city || "India"}
       </p>
-      <h1>{target.company}</h1>
+      <h1 className="page-title">{target.company}</h1>
       <p className="lede">
-        {target.jobTitle} · score {target.score}
+        {target.jobTitle}
         {target.jobUrl ? (
           <>
             {" · "}
@@ -44,14 +46,54 @@ export default async function TargetPage({
       </p>
       {saved && SAVED[saved] ? <p className="ok">{SAVED[saved]}</p> : null}
 
-      <section className="split" style={{ marginTop: 24 }}>
+      <section className="summary">
+        <div className="tile" style={{ display: "flex", gap: 16, alignItems: "center" }}>
+          <Ring value={target.score} size={112} />
+          <div>
+            <div className="big">
+              <strong>{target.score}</strong>
+              <span>match score</span>
+            </div>
+            <ScoreBar score={target.score} />
+          </div>
+        </div>
+        <div className="tile tile-coral">
+          <div className="big">
+            <strong>{counts.yes}</strong>
+            <span>Yes · {counts.partly} Partly · {counts.no} No</span>
+          </div>
+        </div>
+        <div className="tile tile-lime">
+          <div className="big">
+            <strong>{target.status}</strong>
+            <span>current status</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="split">
         <article className="panel">
           <h2>Duty matches</h2>
           <p className="muted">{target.fitReason}</p>
+          <DutyBlocks duties={target.dutyMatches} />
+          <p className="legend">
+            <span>
+              <i className="yes" />
+              Yes
+            </span>
+            <span>
+              <i className="partly" />
+              Partly
+            </span>
+            <span>
+              <i className="no" />
+              No
+            </span>
+          </p>
           {target.dutyMatches.length === 0 ? <p className="muted">No duties were scored for this post.</p> : null}
           {target.dutyMatches.map((duty) => (
             <div className="duty" key={duty.text}>
-              <span className={`pill ${duty.verdict}`}>{duty.verdict}</span>
+              <VerdictMark verdict={duty.verdict} />
               <div>
                 <div>{duty.text}</div>
                 <div className="muted">

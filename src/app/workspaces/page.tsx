@@ -7,19 +7,21 @@ export default async function WorkspacesPage() {
   const [current, workspaces] = await Promise.all([currentWorkspace(), listWorkspaces()]);
   return (
     <main className="page">
-      <h1>Workspaces</h1>
+      <h1 className="page-title">Workspaces</h1>
       <p className="lede">Each company keeps its own offer, capability sheet and targets. The Volopay desk is the default demo.</p>
 
       <div className="stack" style={{ marginTop: 24 }}>
-        {workspaces.map((workspace) => (
-          <article className="card" key={workspace.id}>
+        {workspaces.map((workspace, index) => (
+          <article className={`tile ${index === 0 ? "tile-blue" : workspace.kind === "sample" ? "tile-cream" : ""}`} key={workspace.id}>
             <p className="kicker">{workspace.kind}</p>
             <h2>{workspace.name}</h2>
             <p>{workspace.offer.oneLiner}</p>
             {workspace.kind === "demo" ? <p className="note">Independent demo. Not made by Volopay.</p> : null}
             {workspace.kind === "sample" ? <p className="note">Made-up sample company, so you can see this is not Volopay-only.</p> : null}
             {workspace.slug === current.slug ? (
-              <p className="muted">Open now.</p>
+              <p>
+                <span className="pill replied">open now</span>
+              </p>
             ) : (
               <form action={switchWorkspace}>
                 <input type="hidden" name="slug" value={workspace.slug} />
