@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ap-saffron",
+    "workspace": "volopay",
+    "keep": true,
+    "post": "Accounts Payable Executive\nCompany: Saffron Kitchens\nLocation: Mumbai\n\nResponsibilities\n- Collect vendor invoices from email and shared folders\n- Process vendor invoices in Tally and match them to purchase orders\n- Check for duplicate invoices before payment\n- Route bills for approval and pay vendors by NEFT\n- Capture GST details on each vendor bill\n- Reconcile supplier statements every month\n\nRequirements\n- B.Com, 2 years in accounts payable"
+  },
+  {
+    "id": "expense-lotus",
+    "workspace": "volopay",
+    "keep": true,
+    "post": "Expense Executive\nCompany: Lotus Clinics\nLocation: Pune\n\nResponsibilities\n- Check employee reimbursement claims against policy\n- Match receipts to corporate card spends\n- Follow up on missing bills\n- Pay approved claims by IMPS\n- Maintain department budgets for clinic spends\n\nRequirements\n- Graduate, 1 year experience"
+  },
+  {
+    "id": "finance-ops-narmada",
+    "workspace": "volopay",
+    "keep": true,
+    "post": "Finance Operations Associate\nCompany: Narmada Logistics\nLocation: Bengaluru\n\nResponsibilities\n- Handle employee expense claims and reimbursements\n- Issue corporate cards and track card limits\n- Process accounts payable and vendor payments\n- Sync approved expenses to Zoho Books\n- File GST returns every month\n- Prepare monthly payroll inputs\n\nRequirements\n- MBA Finance preferred"
+  },
+  {
+    "id": "payroll-deccan",
+    "workspace": "volopay",
+    "keep": false,
+    "post": "Payroll Executive\nCompany: Deccan Mills\nLocation: Hyderabad\n\nResponsibilities\n- Process monthly payroll and payslips\n- Compute PF ESI and TDS on salary\n- Handle salary queries from staff\n- Prepare bank transfer files for salaries\n\nRequirements\n- B.Com, payroll software"
+  },
+  {
+    "id": "gst-malabar",
+    "workspace": "volopay",
+    "keep": false,
+    "post": "GST Compliance Executive\nCompany: Malabar Spices\nLocation: Kochi\n\nResponsibilities\n- File GST returns GSTR-1 and GSTR-3B\n- Prepare GST workings from sales registers\n- Reply to GST notices\n- Maintain statutory registers\n\nRequirements\n- CA Inter"
+  },
+  {
+    "id": "engineer-indigo",
+    "workspace": "volopay",
+    "keep": false,
+    "post": "Software Engineer\nCompany: Indigo Stack\nLocation: Bengaluru\n\nResponsibilities\n- Build APIs for the billing product\n- Review pull requests\n- Write unit tests\n- Work with product on new features\n\nRequirements\n- 3 years of backend experience"
+  },
+  {
+    "id": "cards-travel",
+    "workspace": "volopay",
+    "keep": true,
+    "post": "Travel and Expense Executive\nCompany: Cedar Hotels\nLocation: Goa\n\nResponsibilities\n- Issue virtual cards for hotel teams\n- Review travel claims and receipts\n- Pay reimbursements by NEFT\n- Track spend against department budgets\n\nRequirements\n- Graduate"
+  },
+  {
+    "id": "sales-only",
+    "workspace": "volopay",
+    "keep": false,
+    "post": "Sales Executive\nCompany: BrightCart\nLocation: Delhi\n\nResponsibilities\n- Call new leads and book demos\n- Issue sales invoices to customers\n- Follow up on collections\n- Maintain the CRM pipeline\n\nRequirements\n- Any graduate"
+  }
+]
