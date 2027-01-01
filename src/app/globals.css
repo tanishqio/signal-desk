@@ -1,0 +1,20 @@
+:root {
+  --paper: #f4efe6;
+  --ink: #1c1915;
+  --muted: #5c564c;
+  --line: #d9d0c1;
+  --card: #fffaf3;
+  --copper: #b4532a;
+  --forest: #1f4d3a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.5 var(--font-sans), system-ui, sans-serif;
+}
+
+h1 { font-family: var(--font-display), Georgia, serif; }
