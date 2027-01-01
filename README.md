@@ -43,6 +43,8 @@ Open http://localhost:3000. If port 3000 is taken:
 npx next dev --port 3456
 ```
 
+On this laptop the running desk is at http://localhost:3456.
+
 On this computer there is nothing else to set up. Data is kept in `.data/` with Postgres inside the app (PGlite). A hosted site should set `DATABASE_URL` to a real Postgres database.
 
 | Command | What it does |
@@ -64,7 +66,7 @@ This key only protects the sample desk. Set `ACCESS_KEY` to a new value of 16 ch
 Claude custom connectors need a public **HTTPS** URL on port 443. `http://localhost:3000/mcp` works for local checks. Claude on the internet cannot reach localhost.
 
 1. Claude → Connectors → Add custom connector
-2. Paste the MCP URL: `https://unobscenely-toelike-lorelai.ngrok-free.dev/mcp` while the tunnel is up, or `https://your-site.example/mcp` after a permanent deploy
+2. Paste the MCP URL: `https://forms-contain-housing-enhanced.trycloudflare.com/mcp` while the tunnel is up, or `https://your-site.example/mcp` after a permanent deploy
 3. Add the access key:
    - If the dialog offers **API key**, send it as **Authorization** with the value `Bearer signal-desk-demo-key` (or your `ACCESS_KEY`)
    - If it offers **Request headers**, add `authorization` with that same Bearer value, or `x-api-key` with the key alone
@@ -89,12 +91,14 @@ The labelled fixture has 8 sample job posts with keep/drop marks. The matcher ag
 
 ## Live URL
 
-While this laptop is running the app and the tunnel:
+While this laptop is running the app and the Cloudflare tunnel:
 
-- Desk: https://unobscenely-toelike-lorelai.ngrok-free.dev
-- MCP: https://unobscenely-toelike-lorelai.ngrok-free.dev/mcp
+- Desk: https://forms-contain-housing-enhanced.trycloudflare.com
+- MCP: https://forms-contain-housing-enhanced.trycloudflare.com/mcp
 
-This is an ngrok HTTPS tunnel from this laptop, not a permanent Vercel host. If the laptop sleeps, or the app or tunnel stops, the live URL goes down. ngrok may show a browser warning page on the first visit; click through to the desk.
+A normal browser visit opens Signal Desk. There is no warning page. This is a Cloudflare quick tunnel from this laptop, not a permanent Vercel host. If the laptop sleeps, or the app or tunnel stops, the live URL goes down.
+
+Code: https://github.com/tanishqio/signal-desk
 
 Vercel CLI is not installed here, so a permanent host was not created. To put it on Vercel later:
 

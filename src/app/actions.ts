@@ -21,18 +21,21 @@ export async function saveMessage(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   await updateMessage(id, String(formData.get("draftMessage") ?? ""));
   refresh();
+  redirect(`/desk/${id}?saved=message`);
 }
 
 export async function saveStatus(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   await setStatus(id, String(formData.get("status") ?? ""));
   refresh();
+  redirect(`/desk/${id}?saved=status`);
 }
 
 export async function saveNotes(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   await updateNotes(id, String(formData.get("notes") ?? ""));
   refresh();
+  redirect(`/desk/${id}?saved=notes`);
 }
 
 export async function saveOfferAction(formData: FormData) {

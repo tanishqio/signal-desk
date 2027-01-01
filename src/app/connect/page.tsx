@@ -1,19 +1,25 @@
+import { headers } from "next/headers";
 import { DEMO_ACCESS_KEY, accessKey } from "@/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-export default function ConnectPage() {
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-  const mcp = `${site.replace(/\/$/, "")}/mcp`;
+export default async function ConnectPage() {
+  const headerList = await headers();
+  const host = headerList.get("x-forwarded-host") || headerList.get("host") || "localhost:3456";
+  const proto = headerList.get("x-forwarded-proto") || (host.includes("localhost") ? "http" : "https");
+  const requestMcp = `${proto}://${host}/mcp`;
+  const publicSite = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+  const mcp = publicSite ? `${publicSite}/mcp` : requestMcp;
   const key = accessKey();
   const usingDemoKey = key === DEMO_ACCESS_KEY;
+  const local = host.includes("localhost");
 
   return (
     <main className="page">
       <h1>Connect Claude</h1>
       <p className="lede">
-        Claude custom connectors need a public HTTPS URL on port 443. On this computer the MCP path is ready. Until the
-        site is hosted, Claude on the internet cannot reach localhost.
+        Claude custom connectors need a public HTTPS URL on port 443. This desk is reachable on the public link below.
+        A person still opens the desk afterwards to edit the message.
       </p>
 
       <section className="panel" style={{ marginTop: 24 }}>
@@ -21,7 +27,8 @@ export default function ConnectPage() {
         <p>
           <code>{mcp}</code>
         </p>
-        <p className="muted">Local path: <code>/mcp</code>. After deploy, use the HTTPS address of that path.</p>
+        <p className="muted">Paste this URL into Claude as a custom connector.</p>
+        {local && publicSite ? <p className="muted">You are viewing the desk on localhost. Claude needs the public HTTPS URL above.</p> : null}
       </section>
 
       <section className="panel" style={{ marginTop: 16 }}>
